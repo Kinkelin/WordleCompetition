@@ -2,14 +2,15 @@
 In this repository you can find everything you need to hold [Wordle](https://www.powerlanguage.co.uk/wordle/) AI competitions. Implement and test your own AIs to find the optimal wordle strategy!
 
 # Leaderboard
-|Nr |          AI          |  Author  |Points per round|Success rate|
-|---|----------------------|----------|----------------|------------|
-|1  |OutcomeBasedAI        |da Finnci |3.816           |100.0%      |
-|2  |EntropyAI             |Akshaylive|4.091           |100.0%      |
-|3  |RubzipAI              |rubzip    |4.569           |97.2%       |
-|4  |LetterPopularityAI    |example   |4.653           |93.6%       |
-|5  |BruugleAI             |Bruugle   |6.120           |97.0%       |
-|6  |MonkeyAI              |example   |10.000          |0.0%        |
+|Nr |          AI          |  Author  |Points per round                        |Success rate|
+|---|----------------------|----------|----------------------------------------|------------|
+|1  |LexicalBudget         |Yihao WANG|3.556 (3.647 without extra dependencies)|100.0%      |
+|2  |OutcomeBasedAI        |da Finnci |3.816                                   |100.0%      |
+|3  |EntropyAI             |Akshaylive|4.091                                   |100.0%      |
+|4  |RubzipAI              |rubzip    |4.569                                   |97.2%       |
+|5  |LetterPopularityAI    |example   |4.653                                   |93.6%       |
+|6  |BruugleAI             |Bruugle   |6.120                                   |97.0%       |
+|7  |MonkeyAI              |example   |10.000                                  |0.0%        |
  
 The leaderboard shows how AIs contained in this repository perform against offical wordles, 
 using the first 1000 words found [here](data/official/shuffled_real_wordles.txt). 
@@ -34,10 +35,13 @@ Feel free to reuse any code in your own implementations, for example the `remain
 All AIs found in [ai_implementations](ai_implementations) will compete for 1000 [wordles](data/official/shuffled_real_wordles.txt). 
 Hard mode is not enforced.
 - You can pass `True` for the `print_details` argument in the `Competition.fight()` calls in the main method if you want to see guesses and scoring by round.
-
-# Community
-Feel free to hop onto our [Discord](https://discord.gg/haz6uDsxt6) to discuss strategy, 
-ask for help or boast about your AI's playing strength!
+- Optional: [LexicalBudget](ai_implementations/LexicalBudget.py) only reaches its full score with additional word data. To create it, run this once from the repository root:
+  ```sh
+  python -m pip install msgpack
+  python tools/prepare_lexical_budget.py
+  ```
+  The script downloads two public English word lists and creates `data/lexical_budget/general_english.tsv`.
+  Without this file LexicalBudget falls back to the common words list of this repository (3.647 points per round, 99.8% success rate).
 
 # Wordle rules
 - In each round of wordle you try to guess a random 5-letter word
